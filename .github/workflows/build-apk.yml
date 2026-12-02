@@ -25,8 +25,13 @@ jobs:
       - name: Compilar el APK
         run: ./gradlew assembleDebug --stacktrace
 
+      - name: Ver archivos APK generados
+        run: find . -path "*/build/outputs/apk/*.apk" -o -path "*/build/outputs/apk/*/*.apk"
+
       - name: Guardar el APK para descarga
         uses: actions/upload-artifact@v5
         with:
           name: aionsonda-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            **/build/outputs/apk/**/*.apk
+            !**/build/intermediates/**
